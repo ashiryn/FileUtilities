@@ -58,6 +58,7 @@ namespace FluffyVoid.FileUtilities
                                       params IDataLoaderPath[] fallbackPaths)
         {
             s_primaryDataLoaderPath = primaryPath;
+            FallbackDataLoaderPaths.Clear();
             foreach (IDataLoaderPath dataLoaderPath in fallbackPaths)
             {
                 FallbackDataLoaderPaths.Add(dataLoaderPath);
@@ -243,6 +244,14 @@ namespace FluffyVoid.FileUtilities
         public static void RemoveFallbackPath(IDataLoaderPath path)
         {
             FallbackDataLoaderPaths.Remove(path);
+        }
+        /// <summary>
+        ///     Resets the instance for reinitialization
+        /// </summary>
+        public static void Reset()
+        {
+            FallbackDataLoaderPaths.Clear();
+            s_primaryDataLoaderPath = new DataLoaderPath();
         }
         /// <summary>
         ///     Utility function to try and save a JSON file to disk, prepending the file
