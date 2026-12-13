@@ -44,6 +44,20 @@ namespace FluffyVoid.FileUtilities
             FallbackDataLoaderPaths.Add(path);
         }
         /// <summary>
+        ///     Finds the full directory path for the passed in <see cref="DataLocation" />
+        /// </summary>
+        /// <param name="location">
+        ///     The <see cref="DataLocation" /> to fine a directory path
+        ///     for
+        /// </param>
+        /// <returns>
+        ///     The full data path to the desired <see cref="DataLocation" />
+        /// </returns>
+        public static string GetLocationPath(DataLocation location)
+        {
+            return s_primaryDataLoaderPath.GetDataPath(location);
+        }
+        /// <summary>
         ///     Initializes the Data Loader with paths to use during IO operations
         /// </summary>
         /// <param name="primaryPath">
